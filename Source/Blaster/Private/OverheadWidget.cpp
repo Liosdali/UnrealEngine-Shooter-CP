@@ -4,25 +4,23 @@
 #include "OverheadWidget.h"
 #include "Components/TextBlock.h"
 
-void UOverheadWidget::OnLevelRemoveFromWorld(ULevel* InLevel, UWorld* InWorld)
-{
-	RemoveFromParent();
-	Super::OnLevelRemovedFremWorld(InLevel, InWorld);
-}
 
 void UOverheadWidget::SetDiplayText(FString TextToDisplay)
 {
 	if (DisplayText)
 	{
-		DisplayText->SetText(FText::FromString(TextDisplay));
+		DisplayText->SetText(FText::FromString(TextToDisplay));
 	}
 }
 
+
+
+
 void UOverheadWidget::ShowPlayerNetRole(APawn* InPawn)
 {
-	ENetRole LocaleRole = InPawn->GetLocaleRole();
+	ENetRole LocalRole = InPawn-> GetLocalRole();
 	FString Role;
-	switch (LocaleRole) {
+	switch (LocalRole) {
 		case ENetRole::ROLE_Authority:
 			Role = FString("Authorty");
 			break;
@@ -37,7 +35,13 @@ void UOverheadWidget::ShowPlayerNetRole(APawn* InPawn)
 			break;
 	}
 
-	FString LocaleRoleString = FString::Printf(TEXT("Locale Role: %s"), *Role);
-	SetDiplayText(LocaleRoleString); 
+	FString LocalRoleString = FString::Printf(TEXT("Locale Role: %s"), *Role);
+	SetDiplayText(LocalRoleString); 
 
+}
+
+void UOverheadWidget::NativeDestruct()
+{
+	RemoveFromParent();
+	Super::NativeDestruct();
 }

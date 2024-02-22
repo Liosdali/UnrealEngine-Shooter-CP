@@ -28,6 +28,6 @@ private:
 
 protected:
 
-	void OnLevelRemovedFromWorld(ULevel* InLevel, UWorld* InWorld) override;
+	virtual void NativeDestruct() override;
 
 };
