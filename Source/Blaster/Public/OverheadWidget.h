@@ -21,7 +21,7 @@ public:
 
 	void SetDiplayText(FString TextToDisplay);
 
-	UFunction(BlueprintCallable)
+	UFUNCTION(BlueprintCallable)
 	void ShowPlayerNetRole(APawn* InPawn);
 
 private:
