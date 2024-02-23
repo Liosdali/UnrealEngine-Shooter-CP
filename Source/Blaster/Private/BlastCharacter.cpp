@@ -3,7 +3,8 @@
 #include "Camera/CameraComponent.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "Components/WidgetComponent.h"
-
+#include "Net/UnrealNetwork.h"
+#include "Blaster/Public/Weapon.h"
 
 ABlastCharacter::ABlastCharacter()
 {
@@ -25,10 +26,25 @@ ABlastCharacter::ABlastCharacter()
 	OverheadWidget->SetupAttachment(RootComponent);
 
 }
+void ABlastCharacter::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const
+{
+	Super::GetLifetimeReplicatedProps(OutLifetimeProps);
+
+	DOREPLIFETIME_CONDITION(ABlastCharacter, OverlappingWeapon, COND_OwnerOnly);
+
+}
+
 void ABlastCharacter::BeginPlay()
 {
 	Super::BeginPlay();
 	
+}
+
+void ABlastCharacter::Tick(float DeltaTime)
+{
+	Super::Tick(DeltaTime);
+
+
 }
 
 void ABlastCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
@@ -42,6 +58,8 @@ void ABlastCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputComp
 	PlayerInputComponent->BindAxis("Look Up", this, &ABlastCharacter::LookUp);
 	PlayerInputComponent->BindAxis("Turn Right", this, &ABlastCharacter::Turn);
 }
+
+
 
 void ABlastCharacter::MoveForward(float Value)
 {
@@ -73,12 +91,16 @@ void ABlastCharacter::LookUp(float Value)
 	AddControllerPitchInput(Value);
 }
 
-
-void ABlastCharacter::Tick(float DeltaTime)
+void ABlastCharacter::OnRep_OverlappingWeapon()
 {
-	Super::Tick(DeltaTime);
-
+	if(OverlappingWeapon) 
+	{
+		OverlappingWeapon->ShowPickupWidget(true);
+	}
 }
+
+
+
 
 
 
