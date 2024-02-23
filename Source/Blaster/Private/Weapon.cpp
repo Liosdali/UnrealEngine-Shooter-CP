@@ -75,10 +75,12 @@ void AWeapon::OnSphereEndOverlap(UPrimitiveComponent* OverlappedComponent, AActo
 
 
 void AWeapon::ShowPickupWidget(bool bShowWidget)
-{
+{ 
+
 	if (PickupWidget)
 	{
 		PickupWidget->SetVisibility(bShowWidget);
 	}
+
 }
 
