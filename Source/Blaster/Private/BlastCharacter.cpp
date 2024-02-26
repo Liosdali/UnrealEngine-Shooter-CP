@@ -67,6 +67,7 @@ void ABlastCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputComp
 	PlayerInputComponent->BindAction("Jump", IE_Pressed, this, &ACharacter::Jump);
 
 	PlayerInputComponent->BindAction("Equip", IE_Pressed, this, &ABlastCharacter::EquipButtonPressed);
+	PlayerInputComponent->BindAction("Crouch", IE_Pressed, this, &ABlastCharacter::CrouchButtonPressed);
 
 	PlayerInputComponent->BindAxis("Move Forward", this, &ABlastCharacter::MoveForward);
 	PlayerInputComponent->BindAxis("Move Right", this, &ABlastCharacter::MoveRight);
@@ -119,7 +120,11 @@ void ABlastCharacter::EquipButtonPressed()
 			ServerEquipButtonPressed();
 		}
 	}
-	
+}
+
+void ABlastCharacter::CrouchButtonPressed()
+{
+	Crouch();
 }
 
 
