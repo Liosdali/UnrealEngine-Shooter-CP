@@ -27,9 +27,9 @@ void UBlasterAnimInstance::NativeUpdateAnimation(float DeltaTime)
 	Speed = Velocity.Size();
 
 	BIsInAir = BlasterCharacter->GetCharacterMovement()->IsFalling();
-
 	bIsAccelerating = BlasterCharacter->GetCharacterMovement()->GetCurrentAcceleration().Size() > 0.f ? true : false;
-	
+	bWeaponEquipped = BlasterCharacter->IsWeaponEquipped();
+
 	Fvelocity = Velocity;
 
 }

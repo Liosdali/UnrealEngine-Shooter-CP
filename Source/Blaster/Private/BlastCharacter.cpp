@@ -123,6 +123,7 @@ void ABlastCharacter::EquipButtonPressed()
 }
 
 
+
 void ABlastCharacter::SetOverlappingWeapon(AWeapon* Weapon)
 {
 	if (OverlappingWeapon) 
@@ -139,6 +140,11 @@ void ABlastCharacter::SetOverlappingWeapon(AWeapon* Weapon)
 	}
 }
 
+bool ABlastCharacter::IsWeaponEquipped()
+{
+	return (CombatComponent && CombatComponent->EquippedWeapon);
+}
+
 
 void ABlastCharacter::OnRep_OverlappingWeapon(AWeapon* LastWeapon)
 {
@@ -152,13 +158,15 @@ void ABlastCharacter::OnRep_OverlappingWeapon(AWeapon* LastWeapon)
 	}
 }
 
-void ABlastCharacter::ServerEquipButtonPressed_Implemantation()
+void ABlastCharacter::ServerEquipButtonPressed_Implementation()
 {
 	if (CombatComponent)
 	{
 		CombatComponent->EquipWeapon(OverlappingWeapon);
 	}
 }
+
+
 
 
 
