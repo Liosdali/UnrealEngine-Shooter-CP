@@ -59,5 +59,6 @@ private:
 	UPROPERTY(VisibleAnywhere)
 	UCombatComponent* CombatComponent;
 
-	
+	UFUNCTION(Server, Reliable)
+	void ServerEquipButtonPressed();
 };

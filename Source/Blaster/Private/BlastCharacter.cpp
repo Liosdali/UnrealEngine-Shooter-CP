@@ -108,14 +108,19 @@ void ABlastCharacter::LookUp(float Value)
 
 void ABlastCharacter::EquipButtonPressed()
 {
-	if (CombatComponent && HasAuthority())
+	if (CombatComponent)
 	{
-		CombatComponent->EquipWeapon(OverlappingWeapon);
+		if (HasAuthority())
+		{
+			CombatComponent->EquipWeapon(OverlappingWeapon);
+		}
+		else
+		{
+			ServerEquipButtonPressed();
+		}
 	}
 	
 }
-
-
 
 
 void ABlastCharacter::SetOverlappingWeapon(AWeapon* Weapon)
@@ -144,6 +149,14 @@ void ABlastCharacter::OnRep_OverlappingWeapon(AWeapon* LastWeapon)
 	if (LastWeapon)
 	{
 		LastWeapon->ShowPickupWidget(false);
+	}
+}
+
+void ABlastCharacter::ServerEquipButtonPressed_Implemantation()
+{
+	if (CombatComponent)
+	{
+		CombatComponent->EquipWeapon(OverlappingWeapon);
 	}
 }
 
