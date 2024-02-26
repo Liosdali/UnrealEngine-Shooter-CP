@@ -5,6 +5,7 @@
 #include "Components/WidgetComponent.h"
 #include "Net/UnrealNetwork.h"
 #include "Blaster/Public/Weapon.h"
+#include "Blaster/Public/CombatComponent.h"
 
 ABlastCharacter::ABlastCharacter()
 {
@@ -25,6 +26,9 @@ ABlastCharacter::ABlastCharacter()
 	OverheadWidget = CreateDefaultSubobject<UWidgetComponent>(TEXT("OverheadWidget"));
 	OverheadWidget->SetupAttachment(RootComponent);
 
+	CombatComponent = CreateDefaultSubobject<UCombatComponent>(TEXT("CombatComponent"));
+	CombatComponent ->SetIsReplicated(true);
+
 }
 void ABlastCharacter::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const
 {
@@ -32,6 +36,15 @@ void ABlastCharacter::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutL
 
 	DOREPLIFETIME_CONDITION(ABlastCharacter, OverlappingWeapon, COND_OwnerOnly);
 
+}
+
+void ABlastCharacter::PostInitializeComponents()
+{
+	Super::PostInitializeComponents();
+	if (CombatComponent)
+	{
+		CombatComponent -> Character = this;
+	}
 }
 
 void ABlastCharacter::BeginPlay()
@@ -52,6 +65,8 @@ void ABlastCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputComp
 	Super::SetupPlayerInputComponent(PlayerInputComponent);
 
 	PlayerInputComponent->BindAction("Jump", IE_Pressed, this, &ACharacter::Jump);
+
+	PlayerInputComponent->BindAction("Equip", IE_Pressed, this, &ABlastCharacter::EquipButtonPressed);
 
 	PlayerInputComponent->BindAxis("Move Forward", this, &ABlastCharacter::MoveForward);
 	PlayerInputComponent->BindAxis("Move Right", this, &ABlastCharacter::MoveRight);
@@ -90,6 +105,17 @@ void ABlastCharacter::LookUp(float Value)
 {
 	AddControllerPitchInput(Value);
 }
+
+void ABlastCharacter::EquipButtonPressed()
+{
+	if (CombatComponent && HasAuthority())
+	{
+		CombatComponent->EquipWeapon(OverlappingWeapon);
+	}
+	
+}
+
+
 
 
 void ABlastCharacter::SetOverlappingWeapon(AWeapon* Weapon)
