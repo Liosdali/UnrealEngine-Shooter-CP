@@ -33,6 +33,8 @@ private:
 	UPROPERTY(Replicated)
 	AWeapon* EquippedWeapon;
 
+	bool bAiming;
+
 public:	
 
 

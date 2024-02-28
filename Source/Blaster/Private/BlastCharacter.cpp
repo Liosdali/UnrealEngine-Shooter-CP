@@ -29,6 +29,7 @@ ABlastCharacter::ABlastCharacter()
 	CombatComponent = CreateDefaultSubobject<UCombatComponent>(TEXT("CombatComponent"));
 	CombatComponent ->SetIsReplicated(true);
 
+	GetCharacterMovement()->NavAgentProps.bCanCrouch = true;
 }
 void ABlastCharacter::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const
 {
@@ -68,6 +69,8 @@ void ABlastCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputComp
 
 	PlayerInputComponent->BindAction("Equip", IE_Pressed, this, &ABlastCharacter::EquipButtonPressed);
 	PlayerInputComponent->BindAction("Crouch", IE_Pressed, this, &ABlastCharacter::CrouchButtonPressed);
+	PlayerInputComponent->BindAction("Aim", IE_Pressed, this, &ABlastCharacter::AimButtonPressed);
+	PlayerInputComponent->BindAction("Aim", IE_Pressed, this, &ABlastCharacter::AimButtonRelased);
 
 	PlayerInputComponent->BindAxis("Move Forward", this, &ABlastCharacter::MoveForward);
 	PlayerInputComponent->BindAxis("Move Right", this, &ABlastCharacter::MoveRight);
@@ -124,7 +127,32 @@ void ABlastCharacter::EquipButtonPressed()
 
 void ABlastCharacter::CrouchButtonPressed()
 {
-	Crouch();
+	if (bIsCrouched)
+	{
+		UnCrouch();
+	}
+	else 
+	{
+		Crouch();
+	}
+	
+}
+
+void ABlastCharacter::AimButtonPressed()
+{
+	if (CombatComponent)
+	{
+		CombatComponent->bAiming = true;
+	}
+
+}
+
+void ABlastCharacter::AimButtonRelased()
+{
+	if (CombatComponent)
+	{
+		CombatComponent->bAiming = false;
+	}
 }
 
 
@@ -150,6 +178,11 @@ bool ABlastCharacter::IsWeaponEquipped()
 	return (CombatComponent && CombatComponent->EquippedWeapon);
 }
 
+bool ABlastCharacter::IsAiming()
+{
+	return (CombatComponent && CombatComponent->bAiming);
+}
+
 
 void ABlastCharacter::OnRep_OverlappingWeapon(AWeapon* LastWeapon)
 {
@@ -170,6 +203,7 @@ void ABlastCharacter::ServerEquipButtonPressed_Implementation()
 		CombatComponent->EquipWeapon(OverlappingWeapon);
 	}
 }
+
 
 
 
