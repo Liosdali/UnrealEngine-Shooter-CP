@@ -70,7 +70,7 @@ void ABlastCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputComp
 	PlayerInputComponent->BindAction("Equip", IE_Pressed, this, &ABlastCharacter::EquipButtonPressed);
 	PlayerInputComponent->BindAction("Crouch", IE_Pressed, this, &ABlastCharacter::CrouchButtonPressed);
 	PlayerInputComponent->BindAction("Aim", IE_Pressed, this, &ABlastCharacter::AimButtonPressed);
-	PlayerInputComponent->BindAction("Aim", IE_Pressed, this, &ABlastCharacter::AimButtonRelased);
+	PlayerInputComponent->BindAction("Aim", IE_Released, this, &ABlastCharacter::AimButtonRelased);
 
 	PlayerInputComponent->BindAxis("Move Forward", this, &ABlastCharacter::MoveForward);
 	PlayerInputComponent->BindAxis("Move Right", this, &ABlastCharacter::MoveRight);
@@ -142,7 +142,7 @@ void ABlastCharacter::AimButtonPressed()
 {
 	if (CombatComponent)
 	{
-		CombatComponent->bAiming = true;
+		CombatComponent->SetAiming(true);
 	}
 
 }
@@ -151,7 +151,7 @@ void ABlastCharacter::AimButtonRelased()
 {
 	if (CombatComponent)
 	{
-		CombatComponent->bAiming = false;
+		CombatComponent->SetAiming(false);
 	}
 }
 
