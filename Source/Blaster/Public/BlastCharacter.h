@@ -37,12 +37,15 @@ protected:
 	void CrouchButtonPressed();
 	void AimButtonPressed();
 	void AimButtonRelased();
+	void AimOffset(float DeltaTime);
 
 public:	
 
 	void SetOverlappingWeapon(AWeapon* Weapon);
 	bool IsWeaponEquipped();
 	bool IsAiming();
+
+	FORCEINLINE float GetAO_Yaw() const { return AO_Yaw; }
 
 private:
 
@@ -66,4 +69,10 @@ private:
 
 	UFUNCTION(Server, Reliable)
 	void ServerEquipButtonPressed();
+
+	float AO_Yaw;
+	float AO_Pitch;
+	FRotator StartingAimRotation;
+
+
 };
