@@ -6,6 +6,7 @@
 #include "Net/UnrealNetwork.h"
 #include "Blaster/Public/Weapon.h"
 #include "Blaster/Public/CombatComponent.h"
+#include "Components/CapsuleComponent.h"
 
 ABlastCharacter::ABlastCharacter()
 {
@@ -30,6 +31,9 @@ ABlastCharacter::ABlastCharacter()
 	CombatComponent ->SetIsReplicated(true);
 
 	GetCharacterMovement()->NavAgentProps.bCanCrouch = true;
+	GetCapsuleComponent()->SetCollisionResponseToChannel(ECollisionChannel::ECC_Camera, ECollisionResponse::ECR_Ignore);
+	GetMesh()->SetCollisionResponseToChannel(ECollisionChannel::ECC_Camera, ECollisionResponse::ECR_Ignore);
+
 }
 void ABlastCharacter::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const
 {
