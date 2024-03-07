@@ -183,6 +183,19 @@ void ABlastCharacter::AimOffset(float DeltaTime)
 		AO_Yaw = 0.f;
 		bUseControllerRotationYaw = true;
 	}
+
+	AO_Pitch = GetBaseAimRotation().Pitch;
+	if (AO_Pitch > 90.f && !IsLocallyControlled())
+	{
+
+		//map pitch fom [270,360) to [-0,0)
+		FVector2D InRange(270.f, 360.f);
+		FVector2D OutRange(-90.f, 0.f);
+		AO_Pitch = FMath::GetMappedRangeValueClamped(InRange, OutRange, AO_Pitch);
+
+	}
+
+
 }
 
 
@@ -211,6 +224,12 @@ bool ABlastCharacter::IsWeaponEquipped()
 bool ABlastCharacter::IsAiming()
 {
 	return (CombatComponent && CombatComponent->bAiming);
+}
+
+AWeapon* ABlastCharacter::GetEquippedWeapon()
+{
+	if (CombatComponent == nullptr) return nullptr;
+	return CombatComponent->EquippedWeapon;
 }
 
 
