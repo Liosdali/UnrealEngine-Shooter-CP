@@ -4,6 +4,7 @@
 
 #include "CoreMinimal.h"
 #include "Animation/AnimInstance.h"
+#include "Blaster/TurningInPlace.h"
 #include "BlasterAnimInstance.generated.h"
 
 /**
@@ -65,5 +66,7 @@ private:
 	FRotator CharacterRotation;
 	FRotator DeltaRotation;
 
+	UPROPERTY(BlueprintReadWrite, Category = Movement, meta = (AllowPrivateAccess = "true"))
+	ETurningInPlace TurningInPlace;
 
 };
