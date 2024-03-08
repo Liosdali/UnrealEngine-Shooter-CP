@@ -39,6 +39,7 @@ protected:
 	void AimButtonPressed();
 	void AimButtonRelased();
 	void AimOffset(float DeltaTime);
+	virtual void Jump() override;
 
 public:	
 
