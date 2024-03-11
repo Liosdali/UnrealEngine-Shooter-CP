@@ -40,6 +40,8 @@ protected:
 	void AimButtonRelased();
 	void AimOffset(float DeltaTime);
 	virtual void Jump() override;
+	void FireButtonPresed();
+	void FireButtonReleas();
 
 public:	
 

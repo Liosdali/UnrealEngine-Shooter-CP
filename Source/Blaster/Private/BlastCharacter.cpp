@@ -83,6 +83,8 @@ void ABlastCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputComp
 	PlayerInputComponent->BindAction("Crouch", IE_Pressed, this, &ABlastCharacter::CrouchButtonPressed);
 	PlayerInputComponent->BindAction("Aim", IE_Pressed, this, &ABlastCharacter::AimButtonPressed);
 	PlayerInputComponent->BindAction("Aim", IE_Released, this, &ABlastCharacter::AimButtonRelased);
+	PlayerInputComponent->BindAction("Fire", IE_Pressed, this, &ABlastCharacter::FireButtonPressed);
+	PlayerInputComponent->BindAction("Fire", IE_Released, this, &ABlastCharacter::FireButtonRelased);
 
 	PlayerInputComponent->BindAxis("Move Forward", this, &ABlastCharacter::MoveForward);
 	PlayerInputComponent->BindAxis("Move Right", this, &ABlastCharacter::MoveRight);
@@ -218,6 +220,22 @@ void ABlastCharacter::Jump()
 	else
 	{
 		Super::Jump();
+	}
+}
+
+void ABlastCharacter::FireButtonPresed()
+{
+	if (CombatComponent)
+	{
+		CombatComponent->FireButtonPressed(true);
+	}
+}
+
+void ABlastCharacter::FireButtonReleas()
+{
+	if (CombatComponent)
+	{
+		CombatComponent->FireButtonPressed(false);
 	}
 }
 
