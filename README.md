@@ -12,7 +12,7 @@ A multiplayer shooter prototype built with Unreal Engine and C++.
 
 ## Requirements
 
-- Unreal Engine 5
+- Unreal Engine 5.2
 - Visual Studio or an equivalent C++ build environment
 
 Open `Blaster.uproject` in Unreal Engine and build project modules if prompted.
